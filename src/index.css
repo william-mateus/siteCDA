@@ -1,0 +1,164 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #07070b;
+}
+
+html,
+body {
+  overflow-x: clip;
+  color-scheme: dark;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -25px) scale(1.06); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.animate-orb-slow {
+  animation: floatOrb 18s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: floatOrb 22s ease-in-out infinite reverse;
+}
+
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Mantém inputs preenchidos pelo autofill escuros no tema dark */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f4f4f5;
+  -webkit-box-shadow: 0 0 0px 1000px #0c0c14 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Tabela responsiva de usuários (Admin) com container query */
+.admin-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(640px, 75vh);
+  container-type: inline-size;
+}
+
+.admin-users-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-users-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.admin-users-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 720px) {
+  .admin-users-table,
+  .admin-users-table thead,
+  .admin-users-table tbody,
+  .admin-users-table tr,
+  .admin-users-table th,
+  .admin-users-table td {
+    display: block;
+  }
+
+  .admin-users-table thead {
+    display: none;
+  }
+
+  .admin-users-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .admin-users-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #14141f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .admin-users-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .admin-users-table tbody td:last-child {
+    border-bottom: none;
+    justify-content: flex-end;
+  }
+
+  .admin-users-table td:nth-child(2)::before {
+    content: "E-mail";
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #71717a;
+    font-weight: 700;
+  }
+
+  .admin-users-table td:nth-child(3)::before {
+    content: "Perfil";
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #71717a;
+    font-weight: 700;
+  }
+
+  .admin-users-table td:nth-child(4)::before {
+    content: "Status";
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #71717a;
+    font-weight: 700;
+  }
+
+  .admin-users-table td:nth-child(5)::before {
+    content: "Cadastro";
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #71717a;
+    font-weight: 700;
+  }
+
+  .admin-users-table td:nth-child(6)::before {
+    content: "Último acesso";
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #71717a;
+    font-weight: 700;
+  }
+}
